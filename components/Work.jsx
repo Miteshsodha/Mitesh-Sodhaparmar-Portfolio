@@ -3,7 +3,7 @@ import Image from 'next/image'
 import React from 'react'
 import { motion } from 'motion/react'
 
-const Work = ({ isDarkMode, setIsDarkMode }) => {
+const Work = ({ isDarkMode }) => {
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -44,9 +44,14 @@ const Work = ({ isDarkMode, setIsDarkMode }) => {
                                 <h2 className='font-semibold'>{project.title}</h2>
                                 <p className='text-sm text-gray-700'>{project.description}</p>
                             </div>
-                            <div className='border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition'>
-                                <Image src={assets.send_icon} alt='send icon' className='w-5' />
-                            </div>
+                            <a
+                                href={project.link}
+                                target='_blank'
+                                rel='noopener noreferrer'
+                                aria-label={`Open ${project.title} project`}
+                                className='border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000] group-hover:bg-lime-300 transition'>
+                                <Image src={assets.send_icon} alt='' className='w-5' />
+                            </a>
                         </div>
                     </motion.div>
                 ))}
@@ -56,7 +61,7 @@ const Work = ({ isDarkMode, setIsDarkMode }) => {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 1.1 }}
-                href="" className={`w-max flex items-center justify-center gap-2 border-[0.5px] rounded-full py-3 px-10 m-auto my-20 duration-500 ${isDarkMode ? "text-white border-white hover:bg-darkHover" : "text-gray-700 border-gray-700 hover:bg-lightHover"}`}>
+                href="https://github.com/Miteshsodha?tab=repositories" target="_blank" rel="noopener noreferrer" className={`w-max flex items-center justify-center gap-2 border-[0.5px] rounded-full py-3 px-10 m-auto my-20 duration-500 ${isDarkMode ? "text-white border-white hover:bg-darkHover" : "text-gray-700 border-gray-700 hover:bg-lightHover"}`}>
                 Show more <Image src={isDarkMode ? assets.right_arrow_bold_dark : assets.right_arrow_bold} alt='Right Arrow' className='w-4' />
             </motion.a>
 

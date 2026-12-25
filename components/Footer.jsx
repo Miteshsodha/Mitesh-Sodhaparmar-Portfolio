@@ -16,9 +16,9 @@ const Footer = ({isDarkMode,setIsDarkMode}) => {
             <div className='text-center sm:flex items-center justify-between border-t border-gray-400 mx-[10%] mt-12 py-6'>
                 <p>© 2026 Mitesh Sodhaparmar. All rights reserved.</p>
                 <ul className='flex items-center gap-10 justify-center mt-4 sm:mt-0'>
-                    <li><a target='_blank' href="https://instagram.com/mitesh_sodhaparmar">Github</a></li>
-                    <li><a target='_blank' href="https://instagram.com/mitesh_sodhaparmar">LinkedIn</a></li>
-                    <li><a target='_blank' href="https://instagram.com/mitesh_sodhaparmar">Twitter</a></li>
+                    <li><a target='_blank' href="https://github.com/Miteshsodha">Github</a></li>
+                    <li><a target='_blank' href="https://www.linkedin.com/in/mitesh-sodhaparmar-a35446225/">LinkedIn</a></li>
+                    <li><a target='_blank' href="https://leetcode.com/u/mitesh_sodhaparmar/">LeetCode</a></li>
                 </ul>
             </div>
 

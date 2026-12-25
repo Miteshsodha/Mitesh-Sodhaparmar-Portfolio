@@ -1,9 +1,9 @@
 import { assets, infoList, toolsData } from '@/assets/assets'
 import Image from 'next/image'
 import React from 'react'
-import { motion, scale } from 'motion/react'
+import { motion } from 'motion/react'
 
-const About = ({ isDarkMode, setIsDarkMode }) => {
+const About = ({ isDarkMode }) => {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -37,11 +37,7 @@ const About = ({ isDarkMode, setIsDarkMode }) => {
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
           className='flex-1'>
-          <p className='mb-10 max-w-2xl font-Ovo'>I’m Mitesh Sodhaparmar, a Full Stack Web Developer from Ahmedabad, India, currently pursuing a B.E. in Information Technology at GEC Gandhinagar.
-I enjoy building modern, responsive, and user-friendly web applications and turning ideas into functional digital experiences. I work across both frontend and backend development, and I’m continuously improving my skills by working on real-world projects.
-I’ve built projects including a Spotify Clone, a DeepSeek AI Clone, and a full-stack food delivery website, gaining hands-on experience with technologies like React, Next.js, Node.js, Express.js, MongoDB, and JavaScript.
-Alongside development, I’m strengthening my problem-solving and programming skills through Data Structures & Algorithms and continuously exploring new technologies.
-My goal is to grow as a developer, build meaningful products, and keep learning something new with every project.
+          <p className='mb-10 max-w-2xl font-Ovo'>I’m Mitesh Sodhaparmar, a Full Stack Web Developer and B.E. IT student at GEC Gandhinagar. I build responsive web apps with React, Next.js, Node.js, and MongoDB, turning ideas into real-world projects like my Spotify Clone and food delivery app.
           </p>
 
           <motion.ul
@@ -69,15 +65,20 @@ My goal is to grow as a developer, build meaningful products, and keep learning 
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8 }}
            className='flex items-center gap-3 sm:gap-5'>
-            {toolsData.map((tool, index) => (
-              <motion.li 
+            {toolsData.map((tool, index) => {
+              const displayedTool = index === 1
+                ? (isDarkMode ? assets.github_dark : assets.github_light)
+                : tool
 
-              whileHover={{scale:1.1}}
-
-              key={index} className='flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500'>
-                <Image src={tool} alt='Tool' className='w-5 sm:w-7' />
-              </motion.li>
-            ))}
+              return (
+                <motion.li
+                  whileHover={{ scale: 1.1 }}
+                  key={`${index}-${index === 1 ? isDarkMode : 'static'}`}
+                  className='flex items-center justify-center w-12 sm:w-14 aspect-square border border-gray-400 rounded-lg cursor-pointer hover:-translate-y-1 duration-500'>
+                  <Image src={displayedTool} alt='Tool' className='w-5 sm:w-7' />
+                </motion.li>
+              )
+            })}
           </motion.ul>
 
         </motion.div>

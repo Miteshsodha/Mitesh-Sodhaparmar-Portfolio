@@ -1,9 +1,10 @@
 import { assets, serviceData } from '@/assets/assets'
 import Image from 'next/image'
+import Link from 'next/link'
 import React from 'react'
 import { motion } from 'motion/react'
 
-const Services = ({ isDarkMode, setIsDarkMode }) => {
+const Services = ({ isDarkMode }) => {
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -26,8 +27,7 @@ const Services = ({ isDarkMode, setIsDarkMode }) => {
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.7 }}
                 className='text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo'>
-                I am an unexperineced frontend developer with bst learning by persuing Beachlors in
-                information Technology at GEC Gandhinagar, sector 28, Gujarat.
+                I’m a Full Stack Web Developer and B.E. IT student at GEC Gandhinagar, focused on building modern, responsive, and scalable web applications.
             </motion.p>
 
             <motion.div
@@ -44,9 +44,9 @@ const Services = ({ isDarkMode, setIsDarkMode }) => {
                         <p className={`text-sm leading-5 ${isDarkMode ? "text-white/80" : "text-gray-500"}`}>
                             {description}
                         </p>
-                        <a href={link} className='flex items-center gap-2 text-sm mt-5'>
+                        <Link href={link} className='flex items-center gap-2 text-sm mt-5'>
                             Read more <Image src={assets.right_arrow} className='w-4' alt='' />
-                        </a>
+                        </Link>
                     </motion.div>
                 ))}
             </motion.div>

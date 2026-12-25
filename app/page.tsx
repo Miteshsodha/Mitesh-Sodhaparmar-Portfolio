@@ -13,11 +13,9 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(()=>{
-    if(localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)){
-      setIsDarkMode(true)
-    }else {
-      setIsDarkMode(false)
-    }
+    const shouldUseDarkMode = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const frame = window.requestAnimationFrame(() => setIsDarkMode(shouldUseDarkMode));
+    return () => window.cancelAnimationFrame(frame);
   },[])
 
   useEffect(()=>{
@@ -34,9 +32,9 @@ export default function Home() {
     <>
     <Navbar isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
     <Header isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
-    <About isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
-    <Services isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
-    <Work isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
+    <About isDarkMode={isDarkMode}/>
+    <Services isDarkMode={isDarkMode}/>
+    <Work isDarkMode={isDarkMode}/>
     <Contact isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
     <Footer isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode}/>
     </>
