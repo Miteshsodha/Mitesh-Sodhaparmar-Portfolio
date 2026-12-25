@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <link id="site-icon" rel="icon" type="image/svg+xml" href="/icon_light.svg?v=2" />
+        <link id="site-icon" rel="icon" type="image/svg+xml" href="/icon_light.svg?v=3" />
       </head>
       <Script id="theme-init" strategy="beforeInteractive">
         {`try {
@@ -36,7 +36,7 @@ export default function RootLayout({
           const updateSiteIcon = () => {
             const icon = document.getElementById('site-icon');
             if (icon) {
-              icon.setAttribute('href', document.documentElement.classList.contains('dark') ? '/icon_dark.svg?v=2' : '/icon_light.svg?v=2');
+              icon.setAttribute('href', document.documentElement.classList.contains('dark') ? '/icon_dark.svg?v=3' : '/icon_light.svg?v=3');
             }
           };
           updateSiteIcon();
