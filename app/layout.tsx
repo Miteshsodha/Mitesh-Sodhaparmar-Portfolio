@@ -12,8 +12,8 @@ const ovo = Ovo({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Mitesh Sodhaparmar",
+  title: "Mitesh Sodhaparmar",
+  description: "Full Stack Developer",
 };
 
 export default function RootLayout({
@@ -23,6 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <link id="site-icon" rel="icon" type="image/svg+xml" href="/icon_light.svg" />
+      </head>
       <Script id="theme-init" strategy="beforeInteractive">
         {`try {
           const savedTheme = localStorage.getItem('theme');
@@ -30,6 +33,17 @@ export default function RootLayout({
           if (savedTheme === 'dark' || (savedTheme === null && prefersDark)) {
             document.documentElement.classList.add('dark');
           }
+          const updateSiteIcon = () => {
+            const icon = document.getElementById('site-icon');
+            if (icon) {
+              icon.setAttribute('href', document.documentElement.classList.contains('dark') ? '/icon_dark.svg' : '/icon_light.svg');
+            }
+          };
+          updateSiteIcon();
+          new MutationObserver(updateSiteIcon).observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class'],
+          });
         } catch {}`}
       </Script>
       <body

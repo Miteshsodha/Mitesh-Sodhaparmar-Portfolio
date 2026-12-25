@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .letter { fill: #11001F; }
+    @media (prefers-color-scheme: dark) {
+      .letter { fill: #FFFFFF; }
+    }
+  </style>
+  <text class="letter" x="6" y="48" font-family="Arial, sans-serif" font-weight="800" font-size="46">M</text>
+  <circle cx="54" cy="43" r="6" fill="#EC1552" />
+</svg>
