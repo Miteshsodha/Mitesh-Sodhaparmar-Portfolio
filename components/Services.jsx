@@ -39,7 +39,7 @@ const Services = ({ isDarkMode }) => {
                     <motion.div
                     whileHover={{scale:1.05}}
                      className={`border border-gray-500 rounded-lg px-8 py-12  cursor-pointer  hover:-translate-y-1 duration-500 ${isDarkMode ? "hover:bg-darkHover hover:shadow-white" : "hover:bg-lightHover hover:shadow-black"} `} key={index}>
-                        <Image src={icon} alt='' className='h-1 w-1 object-contain' />
+                        <Image src={icon} alt='' className='h-12 w-12 object-contain' />
                         <h3 className={`text-large my-4  ${isDarkMode ? "text-white" : "text-gray-700"}`}>{title}</h3>
                         <p className={`text-sm leading-5 ${isDarkMode ? "text-white/80" : "text-gray-500"}`}>
                             {description}

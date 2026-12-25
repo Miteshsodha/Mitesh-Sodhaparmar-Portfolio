@@ -21,7 +21,7 @@ export default async function ServiceDetailPage({ params }) {
                 </Link>
 
                 <section className='mt-12 rounded-3xl border border-gray-300 bg-white/70 p-8 shadow-sm dark:border-white/20 dark:bg-darkTheme sm:p-12'>
-                    <Image src={service.icon} alt='' className='h-1 w-1 object-contain' />
+                    <Image src={service.icon} alt='' className='h-12 w-12 object-contain' />
                     <p className='mt-8 text-sm font-medium uppercase tracking-[0.2em] text-gray-500 dark:text-white/60'>Service details</p>
                     <h1 className='mt-3 text-3xl font-semibold leading-tight sm:text-5xl'>{service.title}</h1>
                     <p className='mt-6 text-base leading-7 text-gray-600 dark:text-white/75'>{service.description}</p>
